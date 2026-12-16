@@ -1,0 +1,46 @@
+#cloud-config
+# First-boot configuration for the "fathomline-master-shorerelay" CTF VM
+# (Fathomline series). Native build -- a real bind9 authoritative name
+# server misconfigured to allow unauthenticated AXFR zone transfers,
+# plus a real Samba server fronting a forced-NTLM-authentication
+# relay/crack chain (see README.md for the LLMNR/NBT-NS-vs-forced-auth
+# design note). This file only establishes accounts, packages, and SSH
+# policy; vm/scripts/remote-provision.sh (run over SSH) deploys the
+# actual challenge.
+
+hostname: fathomline-shorerelay
+manage_etc_hosts: true
+
+users:
+  - name: ctfbuilder
+    gecos: "CTF build/maintenance account (instructor-only, key-based)"
+    groups: [sudo]
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICMsoSv+y3IUHR2Xrvxi4xU0iWw17aE+nh8SRlY4g9py ctf-instructor-build-key"
+
+chpasswd:
+  expire: false
+
+ssh_pwauth: false
+disable_root: true
+
+package_update: true
+package_upgrade: false
+packages:
+  - bind9
+  - bind9utils
+  - dnsutils
+  - samba
+  - samba-common-bin
+  - smbclient
+  - openssh-server
+  - sudo
+  - python3
+  - python3-pip
+  - python3-venv
+
+runcmd:
+  - [bash, -c, "echo 'cloud-init base config applied' > /var/log/ctf-cloudinit.log"]

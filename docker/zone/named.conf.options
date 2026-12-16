@@ -1,0 +1,15 @@
+options {
+    directory "/var/cache/bind";
+
+    // VULN (by design): this box's whole first act. No ACL on queries or
+    // (more importantly) zone transfers -- allow-transfer is set to "any"
+    // on the zone itself (see named.conf.local), so anyone who can reach
+    // UDP/TCP 53 can pull the entire internal zone with a single AXFR.
+    recursion no;
+    allow-query { any; };
+
+    listen-on { any; };
+    listen-on-v6 { any; };
+
+    dnssec-validation no;
+};

@@ -1,0 +1,24 @@
+$TTL 3600
+@       IN      SOA     ns1.fathomline.internal. hostmaster.fathomline.internal. (
+                        2026121500 ; serial
+                        3600       ; refresh
+                        900        ; retry
+                        604800     ; expire
+                        3600 )     ; minimum
+        IN      NS      ns1.fathomline.internal.
+        IN      NS      ns2.fathomline.internal.
+
+ns1     IN      A       10.60.14.5
+ns2     IN      A       10.60.14.6
+www     IN      A       10.60.14.10
+mail    IN      A       10.60.14.15
+vpn     IN      A       10.60.14.12
+shorerelay IN   A       10.60.14.20
+dropbox IN      A       10.60.14.20
+filecheck IN    A       10.60.14.20
+
+_ctf-check      IN      TXT     "AXFR reachable without any key or ACL. flag1=FLAG1_PLACEHOLDER"
+
+filecheck       IN      TXT     "Automated UNC-path validator service for maintenance tickets. Runs as FATHOMLINE\\svc_filecheck on host SHORERELAY. flag2=FLAG2_PLACEHOLDER"
+
+_validator-notice IN    TXT     "NOTICE: validator blindly opens any UNC path in a ticket, authenticating as FATHOMLINE\\svc_filecheck. Ticket queue is the dropbox SMB share (anon write). flag3=FLAG3_PLACEHOLDER"

@@ -1,0 +1,10 @@
+// Fathomline shoreside authoritative zone. "allow-transfer { any; };" is
+// the actual finding here -- a real secondary-nameserver AXFR exists for
+// legitimate reasons (so the ship's own backup DNS can replicate), but
+// whoever set this up never scoped it to the secondary's actual IP.
+zone "fathomline.internal" {
+    type master;
+    file "/etc/bind/db.fathomline.internal";
+    allow-transfer { any; };
+    also-notify { };
+};

@@ -1,0 +1,8 @@
+Engineering Notes -- svc_filecheck private drop
+================================================
+If you can read this, you authenticated as FATHOMLINE\svc_filecheck --
+either by cracking its NTLMv2 response, or by relaying a live
+authentication attempt onto this share without ever knowing the
+password at all.
+
+flag6=FLAG6_PLACEHOLDER
