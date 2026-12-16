@@ -36,7 +36,7 @@ BOOT_CMD=(qemu-system-x86_64
   -cpu max
   -m 4096
   -smp 2
-  -drive file="$DISK",if=virtio,format=qcow2
+  -drive file="$DISK",if=virtio,format=qcow2,discard=unmap,detect-zeroes=unmap
   -drive file="$SEED",if=virtio,format=raw
   -netdev user,id=net0,hostfwd=tcp:127.0.0.1:$SSH_PORT-:22
   -device virtio-net-pci,netdev=net0
