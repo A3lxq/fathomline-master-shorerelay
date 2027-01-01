@@ -25,6 +25,17 @@ cloud-init, provision, verify, export, and build the OVA. The
 walkthrough below follows `vm/scripts/verify.sh`'s own steps, which
 it runs internally.
 
+**This walkthrough was performed against the standalone VM/OVA export
+build, which intentionally uses a single fixed release secret (see
+"All 10 flags" below) -- that's the right design for a downloadable
+OVA image, not a live-instance bug.** On the actual orchestrator-
+hosted platform, `ctf-orchestrator` provisions this box via its
+Docker backend (see `README.md`'s "Running it" section), using a real
+per-team `CTF_SECRET` -> different flag values per team, confirmed
+live. If you're playing this box on the real platform rather than a
+downloaded OVA, reuse the techniques below but expect your own flag
+values to differ from what's printed here.
+
 Per this box's own README: the brief called for LLMNR/NBT-NS NTLM
 relay, but literal broadcast poisoning needs multicast reachability
 this VM's QEMU user-mode NAT (and a shared multi-tenant Docker
